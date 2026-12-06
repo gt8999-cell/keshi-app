@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="记课时">
+<title>记课时</title>
+<style>
+:root{--blue:#0a6cff;--bg:#f2f2f7;--card:#fff;--line:#e5e5ea;--gray:#8e8e93;--red:#ff3b30}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:#111;padding-bottom:76px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;z-index:5}
+header h1{font-size:19px;text-align:center}
+main{padding:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.monbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.monbar b{font-size:17px}
+.nbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 14px;font-size:15px}
+table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+table.cal th{font-size:12px;color:var(--gray);padding:4px 0;font-weight:normal}
+table.cal td{height:52px;vertical-align:top;border-top:1px solid var(--line);padding:3px 2px;font-size:14px;cursor:pointer}
+table.cal td.dim{color:#c7c7cc;cursor:default}
+table.cal td.sel{background:#e8f1ff;border-radius:8px}
+table.cal td .h{display:block;font-size:11px;color:var(--blue);margin-top:2px}
+table.cal td .m{display:block;font-size:11px;color:#ff9500}
+table.cal td.today .d{color:var(--red);font-weight:bold}
+.rec{border-top:1px solid var(--line);padding:10px 0}
+.rec:first-of-type{border-top:none}
+.rec .t{font-size:15px}
+.rec .s{font-size:13px;color:var(--gray);margin-top:2px}
+.rec .amt{float:right;color:#ff9500;font-weight:bold}
+button.primary{width:100%;background:var(--blue);color:#fff;border:none;border-radius:11px;padding:13px;font-size:16px;margin-top:6px}
+button.ghost{width:100%;background:#fff;color:var(--blue);border:1px solid var(--blue);border-radius:11px;padding:12px;font-size:15px;margin-top:8px}
+button.danger{width:100%;background:#fff;color:var(--red);border:1px solid var(--red);border-radius:11px;padding:12px;font-size:15px;margin-top:8px}
+label.f{display:block;font-size:13px;color:var(--gray);margin:12px 0 5px}
+select,input[type=number],input[type=date],input[type=text],input[type=password]{width:100%;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;appearance:none}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pgrid button{padding:11px 0;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:10px}
+.pgrid button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;padding:11px 0 9px;font-size:15px;color:var(--gray)}
+nav button.on{color:var(--blue);font-weight:bold}
+table.stat{width:100%;border-collapse:collapse;font-size:14px}
+table.stat th,table.stat td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:right}
+table.stat th:first-child,table.stat td:first-child{text-align:left}
+table.stat tr.tot td{font-weight:bold;border-bottom:none;color:#111}
+.hide{display:none}
+.msg{font-size:13px;color:var(--gray);text-align:center;padding:8px}
+.err{color:var(--red)}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.kv:first-of-type{border-top:none}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">记课时</h1></header>
+<main>
+  <!-- 口令页 -->
+  <section id="v-lock" class="hide">
+    <div class="card">
+      <p style="font-size:15px;line-height:1.6">请输入访问口令（只需输一次，本机会记住）。口令请向家人索取，不要转发给外人。</p>
+      <label class="f">访问口令</label>
+      <input type="password" id="keyin" placeholder="粘贴口令">
+      <button class="primary" id="keybtn">进入账本</button>
+      <p class="msg err" id="keyerr"></p>
+    </div>
+  </section>
+
+  <!-- 日历页 -->
+  <section id="v-cal" class="hide">
+    <div class="card">
+      <div class="monbar"><button class="nbtn" id="prev">‹ 上月</button><b id="mon"></b><button class="nbtn" id="next">下月 ›</button></div>
+      <table class="cal"><thead><tr><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th></tr></thead><tbody id="calbody"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="monbar"><b id="selday"></b><span class="msg" id="daytot"></span></div>
+      <div id="daylist"></div>
+      <button class="primary" id="addbtn">＋ 记一笔</button>
+    </div>
+    <div class="card hide" id="formcard">
+      <b id="formttl">记一笔</b>
+      <label class="f">班级</label><select id="f-cls"></select>
+      <label class="f">课程</label><select id="f-course"></select>
+      <label class="f">节次（点选，可多选）</label>
+      <div class="pgrid" id="f-periods"></div>
+      <div class="row2">
+        <div><label class="f">课时数</label><input type="number" id="f-hours" min="0" step="0.5"></div>
+        <div><label class="f">每节费用（元）</label><input type="number" id="f-rate" min="0" step="0.01"></div>
+      </div>
+      <label class="f">金额（自动算）</label><input type="number" id="f-amount" readonly style="background:#f2f2f7">
+      <label class="f">备注（可空）</label><input type="text" id="f-note" placeholder="如：代课、待核实">
+      <label class="f">本节课的作业（点输入框，再点键盘上的麦克风说话就能转成文字）</label>
+      <textarea id="f-hw" rows="3" style="width:100%;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px" placeholder="老师留的作业写在这里"></textarea>
+      <label class="f">作业附件（聊天记录截图、照片）</label>
+      <div id="f-atts" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <input type="file" id="f-file" accept="image/*" multiple class="hide">
+      <button class="ghost" id="attbtn" type="button">＋ 添加照片</button>
+      <p class="msg" id="attmsg"></p>
+      <button class="primary" id="savebtn">保存</button>
+      <button class="danger hide" id="delbtn">删除这条</button>
+      <button class="ghost" id="cancelbtn">取消</button>
+      <p class="msg err" id="formerr"></p>
+    </div>
+    <p class="msg" id="calmsg"></p>
+  </section>
+
+  <!-- 统计页 -->
+  <section id="v-stat" class="hide">
+    <div class="card">
+      <div class="row2">
+        <div><label class="f">开始日期</label><input type="date" id="s-from"></div>
+        <div><label class="f">结束日期</label><input type="date" id="s-to"></div>
+      </div>
+      <button class="ghost" id="thismon">本月</button>
+      <div style="height:6px"></div>
+      <table class="stat"><thead><tr><th>班级</th><th>节数</th><th>课时</th><th>金额(元)</th></tr></thead><tbody id="statbody"></tbody></table>
+      <p class="msg">按班级汇总所选时间段内的全部记录（两人共记，合计一本账）。</p>
+    </div>
+  </section>
+
+  <!-- 设置页 -->
+  <section id="v-set" class="hide">
+    <div class="card">
+      <b>班级与默认单价</b>
+      <div id="clslist" style="margin-top:6px"></div>
+      <div class="row2" style="margin-top:8px"><input type="text" id="newcls" placeholder="新班级名称"><input type="number" id="newrate" placeholder="元/节" min="0" step="0.01"></div>
+      <button class="ghost" id="addcls">添加班级</button>
+    </div>
+    <div class="card">
+      <b>课程</b>
+      <div id="courselist" style="margin-top:6px"></div>
+      <div style="margin-top:8px"><input type="text" id="newcourse" placeholder="新课程名称"></div>
+      <button class="ghost" id="addcourse">添加课程</button>
+    </div>
+    <div class="card">
+      <b>账本</b>
+      <div class="kv"><span>记录总条数</span><span id="reccount"></span></div>
+      <button class="ghost" id="reload">重新同步</button>
+      <button class="danger" id="forget">退出并忘记口令</button>
+      <p class="msg">数据保存在云端账本里，两台手机打开的是同一本账。</p>
+    </div>
+  </section>
+</main>
+<nav id="tabbar" class="hide">
+  <button data-v="cal" class="on">📅 日历</button>
+  <button data-v="stat">📊 统计</button>
+  <button data-v="set">⚙️ 设置</button>
+</nav>
+<script>
+const OWNER='gt8999-cell', REPO='keshi-data', PATH='data.json';
+const API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+PATH;
+let KEY=localStorage.getItem('keshi_key')||'';
+let DB=null, SHA='', cur=new Date(), sel=fmt(new Date()), editId=null;
+function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function $(id){return document.getElementById(id)}
+function b64enc(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64dec(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
+async function gh(method,body){
+  const r=await fetch(API,{method,headers:{'Authorization':'Bearer '+KEY,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+async function load(){
+  const j=await gh('GET'); SHA=j.sha; DB=JSON.parse(b64dec(j.content));
+  renderAll();
+}
+async function save(msg){
+  const j=await gh('PUT',{message:msg||'update ledger',content:b64enc(JSON.stringify(DB,null,1)),sha:SHA});
+  SHA=j.content.sha;
+}
+async function saveRetry(){
+  try{ await save(); }
+  catch(e){ const j=await gh('GET'); SHA=j.sha; const fresh=JSON.parse(b64dec(j.content));
+    // 对方刚改过：以最新数据为准重新合并本次内存中的记录（按 id 去重，取 updatedAt 新者）
+    const map={}; fresh.records.forEach(r=>map[r.id]=r); DB.records.forEach(r=>{ if(!map[r.id]|| (r.updatedAt||0)>=(map[r.id].updatedAt||0)) map[r.id]=r; });
+    DB.records=Object.values(map); DB.classes=fresh.classes.length?fresh.classes:DB.classes; DB.courses=fresh.courses.length?fresh.courses:DB.courses;
+    await save('merge retry'); }
+}
+function show(v){
+  ['lock','cal','stat','set'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+  $('tabbar').classList.toggle('hide',v==='lock');
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('ttl').textContent = v==='stat'?'统计总账':(v==='set'?'设置':'记课时');
+}
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{show(b.dataset.v); if(b.dataset.v==='stat') renderStat(); if(b.dataset.v==='set') renderSet();});
+function dayRecs(d){return DB.records.filter(r=>r.date===d)}
+function renderAll(){ renderCal(); renderDay(); fillFormOptions(); }
+function renderCal(){
+  const y=cur.getFullYear(), m=cur.getMonth();
+  $('mon').textContent=y+'年'+(m+1)+'月';
+  const first=new Date(y,m,1); let startDay=(first.getDay()+6)%7;
+  const days=new Date(y,m+1,0).getDate(), prevDays=new Date(y,m,0).getDate();
+  let html='<tr>', cell=0;
+  const todayS=fmt(new Date());
+  for(let i=0;i<42;i++){
+    let dnum, ds, dim=false;
+    if(i<startDay){ dnum=prevDays-startDay+1+i; dim=true; const d=new Date(y,m-1,dnum); ds=fmt(d); }
+    else if(i>=startDay+days){ dnum=i-startDay-days+1; dim=true; const d=new Date(y,m+1,dnum); ds=fmt(d); }
+    else { dnum=i-startDay+1; ds=fmt(new Date(y,m,dnum)); }
+    const recs=dim?[]:dayRecs(ds);
+    const hrs=recs.reduce((a,r)=>a+(+r.hours||0),0), amt=recs.reduce((a,r)=>a+(+r.amount||0),0);
+    html+='<td class="'+(dim?'dim':'')+(ds===sel&&!dim?' sel':'')+(ds===todayS?' today':'')+'" data-d="'+(dim?'':ds)+'"><span class="d">'+dnum+'</span>'
+      +(hrs?'<span class="h">'+hrs+'课时</span>':'')+(amt?'<span class="m">¥'+amt+'</span>':'')+'</td>';
+    cell++; if(cell%7===0 && i<41) html+='</tr><tr>';
+  }
+  $('calbody').innerHTML=html+'</tr>';
+  document.querySelectorAll('#calbody td[data-d]').forEach(td=>{ if(td.dataset.d) td.onclick=()=>{ sel=td.dataset.d; renderCal(); renderDay(); closeForm(); }; });
+}
+function renderDay(){
+  $('selday').textContent=sel.replace(/-/g,'/')+' 的课';
+  const recs=dayRecs(sel);
+  const hrs=recs.reduce((a,r)=>a+(+r.hours||0),0), amt=recs.reduce((a,r)=>a+(+r.amount||0),0);
+  $('daytot').textContent=recs.length?('共 '+hrs+' 课时 · ¥'+amt):'';
+  $('daylist').innerHTML=recs.length?recs.map(r=>'<div class="rec" data-id="'+r.id+'"><span class="amt">¥'+(+r.amount||0)+'</span><div class="t">'+r.cls+'</div><div class="s">'+r.course+' · 第'+(r.periods||[]).join('、')+'节 · '+r.hours+'课时 × ¥'+r.rate+(r.note?' · '+r.note:'')+((r.attachments&&r.attachments.length)?' · 📷 '+r.attachments.length+' 张':'')+'</div>'+(r.homework?'<div class="s" style="color:#555">作业：'+r.homework+'</div>':'')+'</div>').join(''):'<p class="msg">这天还没有记录</p>';
+  document.querySelectorAll('#daylist .rec').forEach(el=>el.onclick=()=>openForm(el.dataset.id));
+}
+function fillFormOptions(){
+  $('f-cls').innerHTML=DB.classes.map(c=>'<option value="'+c.name+'">'+c.name+'</option>').join('');
+  $('f-course').innerHTML=DB.courses.map(c=>'<option>'+c+'</option>').join('');
+}
+let periods=new Set(), attList=[], pendingId=null;
+async function ghFile(method,path,body){
+  const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method,headers:{'Authorization':'Bearer '+KEY,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function compressImage(file){ return new Promise((res,rej)=>{
+  const img=new Image(); const url=URL.createObjectURL(file);
+  img.onload=()=>{ const max=1280; let w=img.width,h=img.height; const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
+    const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); URL.revokeObjectURL(url);
+    res(c.toDataURL('image/jpeg',0.82)); };
+  img.onerror=rej; img.src=url; });
+}
+async function renderAtts(){
+  $('f-atts').innerHTML='';
+  for(const p of attList){
+    const d=document.createElement('div'); d.style.cssText='position:relative;width:74px;height:74px';
+    d.innerHTML='<div style="width:74px;height:74px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px">加载中</div><a href="#" style="position:absolute;top:-6px;right:-6px;background:#ff3b30;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;text-decoration:none;font-size:13px">×</a>';
+    d.querySelector('a').onclick=async e=>{ e.preventDefault(); if(!confirm('删除这张照片？'))return;
+      try{ const j=await ghFile('GET',p); await ghFile('DELETE',p,{message:'delete attachment',sha:j.sha}); }catch(err){}
+      attList=attList.filter(x=>x!==p); renderAtts(); };
+    $('f-atts').appendChild(d);
+    try{ const j=await ghFile('GET',p); const img=document.createElement('img'); img.src='data:image/jpeg;base64,'+j.content.replace(/\n/g,''); img.style.cssText='width:74px;height:74px;object-fit:cover;border-radius:8px'; img.onclick=()=>{ const w=window.open(''); w.document.write('<img src="'+img.src+'" style="max-width:100%">'); }; d.replaceChild(img,d.firstChild); }catch(e){}
+  }
+}
+$('attbtn').onclick=()=>$('f-file').click();
+$('f-file').addEventListener('change',async()=>{
+  const files=[...$('f-file').files]; if(!files.length) return;
+  $('attmsg').textContent='正在上传照片…';
+  for(const f of files){
+    try{ const dataUrl=await compressImage(f); const b64=dataUrl.split(',')[1];
+      const path='att/'+pendingId+'/'+Date.now()+'-'+Math.floor(Math.random()*9999)+'.jpg';
+      await ghFile('PUT',path,{message:'add attachment',content:b64}); attList.push(path);
+    }catch(e){ $('attmsg').textContent='有一张照片上传失败，请重试'; }
+  }
+  $('attmsg').textContent=''; $('f-file').value=''; renderAtts();
+});
+function renderPeriods(){
+  $('f-periods').innerHTML=[1,2,3,4,5,6,7,8].map(n=>'<button type="button" data-n="'+n+'" class="'+(periods.has(n)?'on':'')+'">第'+n+'节</button>').join('');
+  document.querySelectorAll('#f-periods button').forEach(b=>b.onclick=()=>{ const n=+b.dataset.n; periods.has(n)?periods.delete(n):periods.add(n); renderPeriods(); syncAmt(); });
+}
+function syncAmt(){
+  if(!editId || true){ if(document.activeElement!==$('f-hours')) $('f-hours').value=periods.size||$('f-hours').value; }
+  const h=parseFloat($('f-hours').value)||0, r=parseFloat($('f-rate').value)||0;
+  $('f-amount').value=(h*r).toFixed(2).replace(/\.00$/,'');
+}
+function openForm(id){
+  editId=id||null; periods=new Set(); attList=[]; pendingId=id||('r'+Date.now().toString(36)+Math.floor(Math.random()*999));
+  fillFormOptions();
+  if(id){ const r=DB.records.find(x=>x.id===id); if(!r) return;
+    $('f-cls').value=r.cls; $('f-course').value=r.course; (r.periods||[]).forEach(n=>periods.add(n));
+    $('f-hours').value=r.hours; $('f-rate').value=r.rate; $('f-note').value=r.note||''; $('f-hw').value=r.homework||'';
+    attList=(r.attachments||[]).slice();
+    $('formttl').textContent='修改记录'; $('delbtn').classList.remove('hide');
+  } else {
+    const c=DB.classes.find(x=>x.name===$('f-cls').value); $('f-rate').value=c?c.rate:''; $('f-hours').value=''; $('f-note').value=''; $('f-hw').value='';
+    $('formttl').textContent='记一笔（'+sel+'）'; $('delbtn').classList.add('hide');
+  }
+  renderAtts();
+  renderPeriods(); syncAmt();
+  $('formcard').classList.remove('hide');
+  $('formcard').scrollIntoView({behavior:'smooth'});
+}
+function closeForm(){ $('formcard').classList.add('hide'); editId=null; }
+$('addbtn').onclick=()=>openForm(null);
+$('cancelbtn').onclick=closeForm;
+$('f-cls').onchange=()=>{ if(!editId){ const c=DB.classes.find(x=>x.name===$('f-cls').value); if(c) $('f-rate').value=c.rate; syncAmt(); } };
+['f-hours','f-rate'].forEach(id=>$(id).addEventListener('input',syncAmt));
+$('savebtn').onclick=async()=>{
+  $('formerr').textContent='';
+  const rec={ id: editId||pendingId,
+    date: sel, cls: $('f-cls').value, course: $('f-course').value,
+    periods: [...periods].sort((a,b)=>a-b), hours: parseFloat($('f-hours').value)||0,
+    rate: parseFloat($('f-rate').value)||0, amount: parseFloat($('f-amount').value)||0,
+    note: $('f-note').value.trim(), homework: $('f-hw').value.trim(), attachments: attList.slice(), updatedAt: Date.now() };
+  if(!rec.cls){ $('formerr').textContent='请先在设置里添加班级'; return; }
+  if(editId){ const i=DB.records.findIndex(x=>x.id===editId); DB.records[i]=rec; } else DB.records.push(rec);
+  try{ await saveRetry(); closeForm(); renderAll(); }
+  catch(e){ $('formerr').textContent='保存失败，请检查网络后重试（'+e.message+'）'; }
+};
+$('delbtn').onclick=async()=>{
+  if(!confirm('确定删除这条记录？')) return;
+  const rec=DB.records.find(x=>x.id===editId);
+  if(rec&&(rec.attachments||[]).length){ for(const p of rec.attachments){ try{ const j=await ghFile('GET',p); await ghFile('DELETE',p,{message:'delete attachment',sha:j.sha}); }catch(e){} } }
+  DB.records=DB.records.filter(x=>x.id!==editId);
+  try{ await saveRetry(); closeForm(); renderAll(); }catch(e){ alert('删除失败：'+e.message); }
+};
+$('prev').onclick=()=>{ cur=new Date(cur.getFullYear(),cur.getMonth()-1,1); renderCal(); };
+$('next').onclick=()=>{ cur=new Date(cur.getFullYear(),cur.getMonth()+1,1); renderCal(); };
+function renderStat(){
+  const f=$('s-from').value, t=$('s-to').value;
+  const recs=DB.records.filter(r=>(!f||r.date>=f)&&(!t||r.date<=t));
+  const by={}; recs.forEach(r=>{ by[r.cls]=by[r.cls]||{p:0,h:0,a:0}; by[r.cls].p+=(r.periods||[]).length||(+r.hours||0); by[r.cls].h+=+r.hours||0; by[r.cls].a+=+r.amount||0; });
+  let tp=0,th=0,ta=0,rows='';
+  Object.keys(by).forEach(k=>{ const v=by[k]; tp+=v.p; th+=v.h; ta+=v.a; rows+='<tr><td>'+k+'</td><td>'+v.p+'</td><td>'+v.h+'</td><td>'+v.a.toFixed(2).replace(/\.00$/,'')+'</td></tr>'; });
+  rows+='<tr class="tot"><td>总计</td><td>'+tp+'</td><td>'+th+'</td><td>'+ta.toFixed(2).replace(/\.00$/,'')+'</td></tr>';
+  $('statbody').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:#8e8e93">所选时间段没有记录</td></tr>';
+}
+$('thismon').onclick=()=>{ const n=new Date(); $('s-from').value=fmt(new Date(n.getFullYear(),n.getMonth(),1)); $('s-to').value=fmt(new Date(n.getFullYear(),n.getMonth()+1,0)); renderStat(); };
+['s-from','s-to'].forEach(id=>$(id).addEventListener('change',renderStat));
+function renderSet(){
+  $('clslist').innerHTML=DB.classes.map((c,i)=>'<div class="kv"><span>'+c.name+'</span><span>¥'+c.rate+'/节 <a href="#" data-i="'+i+'" class="cdel" style="color:#ff3b30;text-decoration:none">删除</a></span></div>').join('')||'<p class="msg">还没有班级</p>';
+  document.querySelectorAll('.cdel').forEach(a=>a.onclick=async e=>{ e.preventDefault(); if(!confirm('删除这个班级？已有记录不受影响。'))return; DB.classes.splice(+a.dataset.i,1); await saveRetry(); renderSet(); });
+  $('courselist').innerHTML=DB.courses.map((c,i)=>'<div class="kv"><span>'+c+'</span><a href="#" data-i="'+i+'" class="kdel" style="color:#ff3b30;text-decoration:none">删除</a></div>').join('')||'<p class="msg">还没有课程</p>';
+  document.querySelectorAll('.kdel').forEach(a=>a.onclick=async e=>{ e.preventDefault(); if(!confirm('删除这个课程？已有记录不受影响。'))return; DB.courses.splice(+a.dataset.i,1); await saveRetry(); renderSet(); });
+  $('reccount').textContent=DB?DB.records.length:0;
+}
+$('addcls').onclick=async()=>{ const n=$('newcls').value.trim(); if(!n) return; DB.classes.push({name:n,rate:parseFloat($('newrate').value)||0}); await saveRetry(); $('newcls').value=''; $('newrate').value=''; renderSet(); fillFormOptions(); };
+$('addcourse').onclick=async()=>{ const n=$('newcourse').value.trim(); if(!n) return; DB.courses.push(n); await saveRetry(); $('newcourse').value=''; renderSet(); fillFormOptions(); };
+$('reload').onclick=async()=>{ try{ await load(); renderSet(); alert('已同步到最新'); }catch(e){ alert('同步失败：'+e.message); } };
+$('forget').onclick=()=>{ if(confirm('忘记口令后，本机需要重新输入口令才能打开账本。继续？')){ localStorage.removeItem('keshi_key'); location.reload(); } };
+$('keybtn').onclick=async()=>{
+  KEY=$('keyin').value.trim(); $('keyerr').textContent='';
+  if(!KEY){ $('keyerr').textContent='请先输入口令'; return; }
+  try{ await load(); localStorage.setItem('keshi_key',KEY); show('cal'); }
+  catch(e){ $('keyerr').textContent='口令不对或网络不通，请核对后重试'; }
+};
+(function init(){
+  const h=location.hash.match(/k=([^&]+)/);
+  if(h){ KEY=decodeURIComponent(h[1]); localStorage.setItem('keshi_key',KEY); history.replaceState(null,'',location.pathname); }
+  const n=new Date();
+  $('s-from').value=fmt(new Date(n.getFullYear(),n.getMonth(),1)); $('s-to').value=fmt(new Date(n.getFullYear(),n.getMonth()+1,0));
+  if(KEY){ load().then(()=>show('cal')).catch(()=>show('lock')); } else show('lock');
+})();
+</script>
+</body>
+</html>
