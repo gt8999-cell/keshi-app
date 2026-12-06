@@ -7,55 +7,63 @@
 <meta name="apple-mobile-web-app-title" content="瀚泽课时账">
 <title>瀚泽课时账</title>
 <style>
-:root{--blue:#0a6cff;--bg:#f2f2f7;--card:#fff;--line:#e5e5ea;--gray:#8e8e93;--red:#ff3b30}
+:root{--blue:#0a6cff;--bg:#f5f6f8;--card:#fff;--line:#ececf0;--gray:#9a9aa0;--red:#ff3b30;--org:#ff9500}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:#111;padding-bottom:76px}
-header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;z-index:5}
-header h1{font-size:19px;text-align:center}
-main{padding:12px}
-.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.monbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.monbar b{font-size:17px}
-.nbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 14px;font-size:15px}
+body{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--bg);color:#1c1c1e;padding-bottom:80px}
+main{padding:14px;max-width:520px;margin:0 auto}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.monbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.monbar b{font-size:18px}
+.nbtn{border:none;background:#f0f0f4;border-radius:999px;padding:7px 15px;font-size:14px;color:#333}
 table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
-table.cal th{font-size:12px;color:var(--gray);padding:4px 0;font-weight:normal}
-table.cal td{height:52px;vertical-align:top;border-top:1px solid var(--line);padding:3px 2px;font-size:14px;cursor:pointer}
-table.cal td.dim{color:#c7c7cc;cursor:default}
-table.cal td.sel{background:#e8f1ff;border-radius:8px}
-table.cal td .h{display:block;font-size:11px;color:var(--blue);margin-top:2px}
-table.cal td .m{display:block;font-size:11px;color:#ff9500}
-table.cal td.today .d{color:var(--red);font-weight:bold}
-.rec{border-top:1px solid var(--line);padding:10px 0}
+table.cal th{font-size:12px;color:var(--gray);padding:5px 0;font-weight:normal}
+table.cal td{height:50px;vertical-align:top;padding:4px 2px;font-size:15px;text-align:center;cursor:pointer;border-radius:12px}
+table.cal td.dim{color:#d1d1d6;cursor:default}
+table.cal td.sel{background:#e8f1ff}
+table.cal td .h{display:block;font-size:11px;color:var(--blue)}
+table.cal td .m{display:block;font-size:11px;color:var(--org)}
+table.cal td.today .d{display:inline-block;background:var(--red);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px}
+.rec{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-top:1px solid var(--line)}
 .rec:first-of-type{border-top:none}
-.rec .t{font-size:15px}
+.rec .t{font-size:16px;font-weight:600}
 .rec .s{font-size:13px;color:var(--gray);margin-top:2px}
-.rec .amt{float:right;color:#ff9500;font-weight:bold}
-button.primary{width:100%;background:var(--blue);color:#fff;border:none;border-radius:11px;padding:13px;font-size:16px;margin-top:6px}
-button.ghost{width:100%;background:#fff;color:var(--blue);border:1px solid var(--blue);border-radius:11px;padding:12px;font-size:15px;margin-top:8px}
-button.danger{width:100%;background:#fff;color:var(--red);border:1px solid var(--red);border-radius:11px;padding:12px;font-size:15px;margin-top:8px}
-label.f{display:block;font-size:13px;color:var(--gray);margin:12px 0 5px}
-select,input[type=number],input[type=date],input[type=text],input[type=password],textarea{width:100%;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;appearance:none;font-family:inherit}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:none;padding:11px 0 9px;font-size:15px;color:var(--gray)}
-nav button.on{color:var(--blue);font-weight:bold}
-table.stat{width:100%;border-collapse:collapse;font-size:14px}
-table.stat th,table.stat td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:right}
+.rec .amt{color:var(--org);font-weight:700;font-size:16px;white-space:nowrap;margin-left:10px}
+button.primary{width:100%;background:var(--blue);color:#fff;border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:600;margin-top:8px}
+button.ghost{width:100%;background:#f0f0f4;color:#333;border:none;border-radius:12px;padding:12px;font-size:15px;margin-top:8px}
+button.danger{width:100%;background:#fff0ef;color:var(--red);border:none;border-radius:12px;padding:12px;font-size:15px;margin-top:8px}
+label.f{display:block;font-size:13px;color:var(--gray);margin:14px 0 7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:15px;color:#333}
+.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;line-height:1}
+.stepper b{font-size:20px;min-width:28px;text-align:center}
+input[type=number],input[type=date],input[type=text],input[type=password],textarea{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;appearance:none;font-family:inherit}
+.bigamt{font-size:26px;font-weight:700;color:var(--org);text-align:center;padding:8px 0 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;padding:12px 0 10px;font-size:15px;color:var(--gray)}
+nav button.on{color:var(--blue);font-weight:700}
+table.stat{width:100%;border-collapse:collapse;font-size:15px}
+table.stat th,table.stat td{border-bottom:1px solid var(--line);padding:11px 4px;text-align:right}
 table.stat th:first-child,table.stat td:first-child{text-align:left}
-table.stat tr.tot td{font-weight:bold;border-bottom:none;color:#111}
+table.stat tr.tot td{font-weight:700;border-bottom:none}
 .hide{display:none}
 .msg{font-size:13px;color:var(--gray);text-align:center;padding:8px}
 .err{color:var(--red)}
-.row2{display:flex;gap:8px}.row2>*{flex:1}
-.kv{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.row2{display:flex;gap:10px}.row2>*{flex:1}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
 .kv:first-of-type{border-top:none}
+.kv input{width:90px;text-align:right;padding:8px}
+.del{color:var(--red);text-decoration:none;font-size:14px;margin-left:10px}
+.toggle{color:var(--blue);font-size:15px;background:none;border:none;padding:6px 0}
 </style>
 </head>
 <body>
-<header><h1 id="ttl">瀚泽课时账</h1></header>
 <main>
   <section id="v-lock" class="hide">
     <div class="card">
-      <p style="font-size:15px;line-height:1.6">请输入访问口令（只需输一次，本机会记住）。口令请向家人索取，不要转发给外人。</p>
+      <p style="font-size:16px;font-weight:700;margin-bottom:6px">瀚泽课时账</p>
+      <p style="font-size:14px;color:#666;line-height:1.6">请输入访问口令（只需输一次，本机会记住）。</p>
       <label class="f">访问口令</label>
       <input type="password" id="keyin" placeholder="粘贴口令">
       <button class="primary" id="keybtn">进入账本</button>
@@ -74,76 +82,64 @@ table.stat tr.tot td{font-weight:bold;border-bottom:none;color:#111}
       <button class="primary" id="addbtn">＋ 记一节课</button>
     </div>
     <div class="card hide" id="formcard">
-      <b id="formttl">记一节课</b>
-      <label class="f">课外班</label><select id="f-cls"></select>
-      <label class="f">课程类型</label><select id="f-course"></select>
+      <b id="formttl" style="font-size:16px">记一节课</b>
+      <label class="f">哪个课外班</label>
+      <div class="chips" id="f-cls"></div>
+      <label class="f">什么时间</label>
+      <div class="chips" id="f-slot"></div>
+      <label class="f">几节课</label>
+      <div class="stepper"><button type="button" id="s-minus">−</button><b id="s-num">1</b><button type="button" id="s-plus">＋</button></div>
       <div class="row2">
-        <div><label class="f">上课时间段</label><select id="f-slot"><option>上午</option><option>下午</option><option>晚上</option></select></div>
-        <div><label class="f">具体时间（可空）</label><input type="text" id="f-time" placeholder="如 19:00-21:00"></div>
+        <div><label class="f">每节多少钱（元）</label><input type="number" id="f-rate" min="0" step="0.01"></div>
+        <div><label class="f">备注（可空）</label><input type="text" id="f-note" placeholder="如 请假、调课"></div>
       </div>
-      <div class="row2">
-        <div><label class="f">节数</label><input type="number" id="f-sessions" min="0" step="1" value="1"></div>
-        <div><label class="f">时长（小时，可空）</label><input type="number" id="f-hours" min="0" step="0.5" placeholder="如 2"></div>
+      <div class="bigamt" id="f-amount">¥0</div>
+      <button class="toggle" id="hwtoggle" type="button">＋ 记作业（文字 / 照片）</button>
+      <div id="hwbox" class="hide">
+        <textarea id="f-hw" rows="3" placeholder="点这里，再点键盘上的麦克风，说话就能变成文字"></textarea>
+        <div id="f-atts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+        <input type="file" id="f-file" accept="image/*" multiple class="hide">
+        <button class="ghost" id="attbtn" type="button">＋ 添加照片（聊天截图）</button>
+        <p class="msg" id="attmsg"></p>
       </div>
-      <div class="row2">
-        <div><label class="f">每节费用（元）</label><input type="number" id="f-rate" min="0" step="0.01"></div>
-        <div><label class="f">金额（自动算）</label><input type="number" id="f-amount" readonly style="background:#f2f2f7"></div>
-      </div>
-      <label class="f">备注（可空）</label><input type="text" id="f-note" placeholder="如：请假、调课">
-      <label class="f">本节课的作业（点输入框，再点键盘上的麦克风说话就能转成文字）</label>
-      <textarea id="f-hw" rows="3" placeholder="老师留的作业写在这里"></textarea>
-      <label class="f">作业附件（聊天记录截图、照片）</label>
-      <div id="f-atts" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-      <input type="file" id="f-file" accept="image/*" multiple class="hide">
-      <button class="ghost" id="attbtn" type="button">＋ 添加照片</button>
-      <p class="msg" id="attmsg"></p>
       <button class="primary" id="savebtn">保存</button>
       <button class="danger hide" id="delbtn">删除这条</button>
       <button class="ghost" id="cancelbtn">取消</button>
       <p class="msg err" id="formerr"></p>
     </div>
-    <p class="msg" id="calmsg"></p>
   </section>
 
   <section id="v-stat" class="hide">
     <div class="card">
       <div class="row2">
-        <div><label class="f">开始日期</label><input type="date" id="s-from"></div>
-        <div><label class="f">结束日期</label><input type="date" id="s-to"></div>
+        <div><label class="f">从</label><input type="date" id="s-from"></div>
+        <div><label class="f">到</label><input type="date" id="s-to"></div>
       </div>
-      <button class="ghost" id="thismon">本月</button>
-      <div style="height:6px"></div>
-      <table class="stat"><thead><tr><th>课外班</th><th>节数</th><th>时长(h)</th><th>金额(元)</th></tr></thead><tbody id="statbody"></tbody></table>
-      <p class="msg">按课外班汇总所选时间段内的全部记录（两人共记，合计一本账）。</p>
+      <button class="ghost" id="thismon">看本月</button>
+      <div style="height:8px"></div>
+      <table class="stat"><thead><tr><th>课外班</th><th>节数</th><th>金额(元)</th></tr></thead><tbody id="statbody"></tbody></table>
     </div>
   </section>
 
   <section id="v-set" class="hide">
     <div class="card">
-      <b>课外班与默认单价</b>
+      <b>课外班（改单价直接填，填完点空白处即保存）</b>
       <div id="clslist" style="margin-top:6px"></div>
-      <div class="row2" style="margin-top:8px"><input type="text" id="newcls" placeholder="新课外班名称，如 数学辅导班"><input type="number" id="newrate" placeholder="元/节" min="0" step="0.01"></div>
+      <div class="row2" style="margin-top:10px"><input type="text" id="newcls" placeholder="新课外班，如 数学辅导班"><input type="number" id="newrate" placeholder="元/节" min="0" step="0.01"></div>
       <button class="ghost" id="addcls">添加课外班</button>
     </div>
     <div class="card">
-      <b>课程类型</b>
-      <div id="courselist" style="margin-top:6px"></div>
-      <div style="margin-top:8px"><input type="text" id="newcourse" placeholder="新课程类型，如 一对一"></div>
-      <button class="ghost" id="addcourse">添加课程类型</button>
-    </div>
-    <div class="card">
-      <b>账本</b>
       <div class="kv"><span>记录总条数</span><span id="reccount"></span></div>
       <button class="ghost" id="reload">重新同步</button>
       <button class="danger" id="forget">退出并忘记口令</button>
-      <p class="msg">数据保存在云端账本里，两台手机打开的是同一本账。</p>
+      <p class="msg">两台手机记的是同一本账，数据存在云端。</p>
     </div>
   </section>
 </main>
 <nav id="tabbar" class="hide">
-  <button data-v="cal" class="on">📅 日历</button>
-  <button data-v="stat">📊 统计</button>
-  <button data-v="set">⚙️ 设置</button>
+  <button data-v="cal" class="on">日历</button>
+  <button data-v="stat">统计</button>
+  <button data-v="set">设置</button>
 </nav>
 <script>
 const OWNER='gt8999-cell', REPO='keshi-data', PATH='data.json';
@@ -173,18 +169,17 @@ async function saveRetry(){
   try{ await save(); }
   catch(e){ const j=await gh('GET'); SHA=j.sha; const fresh=JSON.parse(b64dec(j.content));
     const map={}; fresh.records.forEach(r=>map[r.id]=r); DB.records.forEach(r=>{ if(!map[r.id]|| (r.updatedAt||0)>=(map[r.id].updatedAt||0)) map[r.id]=r; });
-    DB.records=Object.values(map); if(fresh.classes.length) DB.classes=fresh.classes; if(fresh.courses.length) DB.courses=fresh.courses;
+    DB.records=Object.values(map); if(fresh.classes.length) DB.classes=fresh.classes;
     await save('merge retry'); }
 }
 function show(v){
   ['lock','cal','stat','set'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
   $('tabbar').classList.toggle('hide',v==='lock');
   document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $('ttl').textContent = v==='stat'?'统计总账':(v==='set'?'设置':'瀚泽课时账');
 }
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{show(b.dataset.v); if(b.dataset.v==='stat') renderStat(); if(b.dataset.v==='set') renderSet();});
 function dayRecs(d){return DB.records.filter(r=>r.date===d)}
-function renderAll(){ renderCal(); renderDay(); fillFormOptions(); }
+function renderAll(){ renderCal(); renderDay(); }
 function renderCal(){
   const y=cur.getFullYear(), m=cur.getMonth();
   $('mon').textContent=y+'年'+(m+1)+'月';
@@ -207,18 +202,30 @@ function renderCal(){
   document.querySelectorAll('#calbody td[data-d]').forEach(td=>{ if(td.dataset.d) td.onclick=()=>{ sel=td.dataset.d; renderCal(); renderDay(); closeForm(); }; });
 }
 function renderDay(){
-  $('selday').textContent=sel.replace(/-/g,'/')+' 的课';
+  const p=sel.split('-'); $('selday').textContent=(+p[1])+'月'+(+p[2])+'日';
   const recs=dayRecs(sel);
   const ses=recs.reduce((a,r)=>a+(+r.sessions||0),0), amt=recs.reduce((a,r)=>a+(+r.amount||0),0);
   $('daytot').textContent=recs.length?('共 '+ses+' 节 · ¥'+amt):'';
-  $('daylist').innerHTML=recs.length?recs.map(r=>'<div class="rec" data-id="'+r.id+'"><span class="amt">¥'+(+r.amount||0)+'</span><div class="t">'+r.cls+'</div><div class="s">'+r.course+' · '+(r.slot||'')+(r.time?' '+r.time:'')+' · '+(r.sessions||1)+'节 × ¥'+r.rate+(r.note?' · '+r.note:'')+((r.attachments&&r.attachments.length)?' · 📷 '+r.attachments.length+' 张':'')+'</div>'+(r.homework?'<div class="s" style="color:#555">作业：'+r.homework+'</div>':'')+'</div>').join(''):'<p class="msg">这天还没有记录</p>';
+  $('daylist').innerHTML=recs.length?recs.map(r=>'<div class="rec" data-id="'+r.id+'"><div><div class="t">'+r.cls+'</div><div class="s">'+(r.slot||'')+' · '+(r.sessions||1)+'节 × ¥'+r.rate+(r.note?' · '+r.note:'')+((r.attachments&&r.attachments.length)?' · 📷'+r.attachments.length:'')+'</div>'+(r.homework?'<div class="s" style="color:#555">作业：'+r.homework+'</div>':'')+'</div><div class="amt">¥'+(+r.amount||0)+'</div></div>').join(''):'<p class="msg">这天还没记课</p>';
   document.querySelectorAll('#daylist .rec').forEach(el=>el.onclick=()=>openForm(el.dataset.id));
 }
-function fillFormOptions(){
-  $('f-cls').innerHTML=DB.classes.map(c=>'<option value="'+c.name+'">'+c.name+'</option>').join('');
-  $('f-course').innerHTML=DB.courses.map(c=>'<option>'+c+'</option>').join('');
+let selCls='', selSlot='晚上', sesNum=1, attList=[], pendingId=null;
+function renderClsChips(){
+  $('f-cls').innerHTML=DB.classes.map(c=>'<button type="button" data-n="'+c.name+'" class="'+(c.name===selCls?'on':'')+'">'+c.name+'</button>').join('')||'<span class="msg">先去设置页添加课外班</span>';
+  document.querySelectorAll('#f-cls button').forEach(b=>b.onclick=()=>{ selCls=b.dataset.n; const c=DB.classes.find(x=>x.name===selCls); if(c) $('f-rate').value=c.rate; renderClsChips(); syncAmt(); });
 }
-let attList=[], pendingId=null;
+function renderSlotChips(){
+  $('f-slot').innerHTML=['上午','下午','晚上'].map(s=>'<button type="button" data-n="'+s+'" class="'+(s===selSlot?'on':'')+'">'+s+'</button>').join('');
+  document.querySelectorAll('#f-slot button').forEach(b=>b.onclick=()=>{ selSlot=b.dataset.n; renderSlotChips(); });
+}
+function syncAmt(){
+  $('s-num').textContent=sesNum;
+  const r=parseFloat($('f-rate').value)||0;
+  $('f-amount').textContent='¥'+(sesNum*r).toFixed(2).replace(/\.00$/,'');
+}
+$('s-minus').onclick=()=>{ if(sesNum>0) sesNum--; syncAmt(); };
+$('s-plus').onclick=()=>{ sesNum++; syncAmt(); };
+$('f-rate').addEventListener('input',syncAmt);
 function compressImage(file){ return new Promise((res,rej)=>{
   const img=new Image(); const url=URL.createObjectURL(file);
   img.onload=()=>{ const max=1280; let w=img.width,h=img.height; const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
@@ -230,12 +237,12 @@ async function renderAtts(){
   $('f-atts').innerHTML='';
   for(const p of attList){
     const d=document.createElement('div'); d.style.cssText='position:relative;width:74px;height:74px';
-    d.innerHTML='<div style="width:74px;height:74px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px">加载中</div><a href="#" style="position:absolute;top:-6px;right:-6px;background:#ff3b30;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;text-decoration:none;font-size:13px">×</a>';
+    d.innerHTML='<div style="width:74px;height:74px;background:#eee;border-radius:10px"></div><a href="#" style="position:absolute;top:-6px;right:-6px;background:#ff3b30;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;text-decoration:none;font-size:13px">×</a>';
     d.querySelector('a').onclick=async e=>{ e.preventDefault(); if(!confirm('删除这张照片？'))return;
       try{ const j=await ghFile('GET',p); await ghFile('DELETE',p,{message:'delete attachment',sha:j.sha}); }catch(err){}
       attList=attList.filter(x=>x!==p); renderAtts(); };
     $('f-atts').appendChild(d);
-    try{ const j=await ghFile('GET',p); const img=document.createElement('img'); img.src='data:image/jpeg;base64,'+j.content.replace(/\n/g,''); img.style.cssText='width:74px;height:74px;object-fit:cover;border-radius:8px'; img.onclick=()=>{ const w=window.open(''); w.document.write('<img src="'+img.src+'" style="max-width:100%">'); }; d.replaceChild(img,d.firstChild); }catch(e){}
+    try{ const j=await ghFile('GET',p); const img=document.createElement('img'); img.src='data:image/jpeg;base64,'+j.content.replace(/\n/g,''); img.style.cssText='width:74px;height:74px;object-fit:cover;border-radius:10px'; img.onclick=()=>{ const w=window.open(''); w.document.write('<img src="'+img.src+'" style="max-width:100%">'); }; d.replaceChild(img,d.firstChild); }catch(e){}
   }
 }
 $('attbtn').onclick=()=>$('f-file').click();
@@ -250,74 +257,67 @@ $('f-file').addEventListener('change',async()=>{
   }
   $('attmsg').textContent=''; $('f-file').value=''; renderAtts();
 });
-function syncAmt(){
-  const s=parseFloat($('f-sessions').value)||0, r=parseFloat($('f-rate').value)||0;
-  $('f-amount').value=(s*r).toFixed(2).replace(/\.00$/,'');
-}
+$('hwtoggle').onclick=()=>{ const b=$('hwbox'); b.classList.toggle('hide'); $('hwtoggle').textContent=b.classList.contains('hide')?'＋ 记作业（文字 / 照片）':'－ 收起作业'; };
 function openForm(id){
   editId=id||null; attList=[]; pendingId=id||('r'+Date.now().toString(36)+Math.floor(Math.random()*999));
-  fillFormOptions();
   if(id){ const r=DB.records.find(x=>x.id===id); if(!r) return;
-    $('f-cls').value=r.cls; $('f-course').value=r.course; $('f-slot').value=r.slot||'晚上'; $('f-time').value=r.time||'';
-    $('f-sessions').value=r.sessions||1; $('f-hours').value=r.hours||''; $('f-rate').value=r.rate; $('f-note').value=r.note||''; $('f-hw').value=r.homework||'';
+    selCls=r.cls; selSlot=r.slot||'晚上'; sesNum=r.sessions||1;
+    $('f-rate').value=r.rate; $('f-note').value=r.note||''; $('f-hw').value=r.homework||'';
     attList=(r.attachments||[]).slice();
-    $('formttl').textContent='修改记录'; $('delbtn').classList.remove('hide');
+    $('formttl').textContent='改一下'; $('delbtn').classList.remove('hide');
+    if(r.homework||attList.length){ $('hwbox').classList.remove('hide'); $('hwtoggle').textContent='－ 收起作业'; }
   } else {
-    const c=DB.classes.find(x=>x.name===$('f-cls').value); $('f-rate').value=c?c.rate:''; $('f-sessions').value=1; $('f-hours').value=''; $('f-time').value=''; $('f-note').value=''; $('f-hw').value='';
-    $('formttl').textContent='记一节课（'+sel+'）'; $('delbtn').classList.add('hide');
+    selCls=DB.classes.length?DB.classes[0].name:''; selSlot='晚上'; sesNum=1;
+    const c=DB.classes.find(x=>x.name===selCls); $('f-rate').value=c?c.rate:''; $('f-note').value=''; $('f-hw').value='';
+    $('formttl').textContent='记一节课'; $('delbtn').classList.add('hide');
+    $('hwbox').classList.add('hide'); $('hwtoggle').textContent='＋ 记作业（文字 / 照片）';
   }
-  renderAtts(); syncAmt();
+  renderClsChips(); renderSlotChips(); renderAtts(); syncAmt();
   $('formcard').classList.remove('hide');
   $('formcard').scrollIntoView({behavior:'smooth'});
 }
 function closeForm(){ $('formcard').classList.add('hide'); editId=null; }
 $('addbtn').onclick=()=>openForm(null);
 $('cancelbtn').onclick=closeForm;
-$('f-cls').onchange=()=>{ if(!editId){ const c=DB.classes.find(x=>x.name===$('f-cls').value); if(c) $('f-rate').value=c.rate; syncAmt(); } };
-['f-sessions','f-rate'].forEach(id=>$(id).addEventListener('input',syncAmt));
 $('savebtn').onclick=async()=>{
   $('formerr').textContent='';
-  const rec={ id: editId||pendingId,
-    date: sel, cls: $('f-cls').value, course: $('f-course').value,
-    slot: $('f-slot').value, time: $('f-time').value.trim(),
-    sessions: parseFloat($('f-sessions').value)||0, hours: parseFloat($('f-hours').value)||0,
-    rate: parseFloat($('f-rate').value)||0, amount: parseFloat($('f-amount').value)||0,
+  if(!selCls){ $('formerr').textContent='请先选课外班（没有就去设置页添加）'; return; }
+  const rate=parseFloat($('f-rate').value)||0;
+  const rec={ id: editId||pendingId, date: sel, cls: selCls, slot: selSlot,
+    sessions: sesNum, rate: rate, amount: +(sesNum*rate).toFixed(2),
     note: $('f-note').value.trim(), homework: $('f-hw').value.trim(), attachments: attList.slice(), updatedAt: Date.now() };
-  if(!rec.cls){ $('formerr').textContent='请先在设置里添加课外班'; return; }
-  if(editId){ const i=DB.records.findIndex(x=>x.id===editId); DB.records[i]=rec; } else DB.records.push(rec);
+  if(editId){ const i=DB.records.findIndex(x=>x.id===editId); DB.records[i]=Object.assign({},DB.records[i],rec); } else DB.records.push(rec);
   try{ await saveRetry(); closeForm(); renderAll(); }
-  catch(e){ $('formerr').textContent='保存失败，请检查网络后重试（'+e.message+'）'; }
+  catch(e){ $('formerr').textContent='保存失败，请检查网络后重试'; }
 };
 $('delbtn').onclick=async()=>{
   if(!confirm('确定删除这条记录？')) return;
   const rec=DB.records.find(x=>x.id===editId);
   if(rec&&(rec.attachments||[]).length){ for(const p of rec.attachments){ try{ const j=await ghFile('GET',p); await ghFile('DELETE',p,{message:'delete attachment',sha:j.sha}); }catch(e){} } }
   DB.records=DB.records.filter(x=>x.id!==editId);
-  try{ await saveRetry(); closeForm(); renderAll(); }catch(e){ alert('删除失败：'+e.message); }
+  try{ await saveRetry(); closeForm(); renderAll(); }catch(e){ alert('删除失败，请重试'); }
 };
 $('prev').onclick=()=>{ cur=new Date(cur.getFullYear(),cur.getMonth()-1,1); renderCal(); };
 $('next').onclick=()=>{ cur=new Date(cur.getFullYear(),cur.getMonth()+1,1); renderCal(); };
 function renderStat(){
   const f=$('s-from').value, t=$('s-to').value;
   const recs=DB.records.filter(r=>(!f||r.date>=f)&&(!t||r.date<=t));
-  const by={}; recs.forEach(r=>{ by[r.cls]=by[r.cls]||{s:0,h:0,a:0}; by[r.cls].s+=+r.sessions||0; by[r.cls].h+=+r.hours||0; by[r.cls].a+=+r.amount||0; });
-  let ts=0,th=0,ta=0,rows='';
-  Object.keys(by).forEach(k=>{ const v=by[k]; ts+=v.s; th+=v.h; ta+=v.a; rows+='<tr><td>'+k+'</td><td>'+v.s+'</td><td>'+v.h+'</td><td>'+v.a.toFixed(2).replace(/\.00$/,'')+'</td></tr>'; });
-  rows+='<tr class="tot"><td>总计</td><td>'+ts+'</td><td>'+th+'</td><td>'+ta.toFixed(2).replace(/\.00$/,'')+'</td></tr>';
-  $('statbody').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:#8e8e93">所选时间段没有记录</td></tr>';
+  const by={}; recs.forEach(r=>{ by[r.cls]=by[r.cls]||{s:0,a:0}; by[r.cls].s+=+r.sessions||0; by[r.cls].a+=+r.amount||0; });
+  let ts=0,ta=0,rows='';
+  Object.keys(by).forEach(k=>{ const v=by[k]; ts+=v.s; ta+=v.a; rows+='<tr><td>'+k+'</td><td>'+v.s+'</td><td>'+v.a.toFixed(2).replace(/\.00$/,'')+'</td></tr>'; });
+  rows+='<tr class="tot"><td>总计</td><td>'+ts+'</td><td>'+ta.toFixed(2).replace(/\.00$/,'')+'</td></tr>';
+  $('statbody').innerHTML=rows||'<tr><td colspan="3" style="text-align:center;color:#9a9aa0">这段时间没有记录</td></tr>';
 }
 $('thismon').onclick=()=>{ const n=new Date(); $('s-from').value=fmt(new Date(n.getFullYear(),n.getMonth(),1)); $('s-to').value=fmt(new Date(n.getFullYear(),n.getMonth()+1,0)); renderStat(); };
 ['s-from','s-to'].forEach(id=>$(id).addEventListener('change',renderStat));
 function renderSet(){
-  $('clslist').innerHTML=DB.classes.map((c,i)=>'<div class="kv"><span>'+c.name+'</span><span>¥'+c.rate+'/节 <a href="#" data-i="'+i+'" class="cdel" style="color:#ff3b30;text-decoration:none">删除</a></span></div>').join('')||'<p class="msg">还没有课外班</p>';
-  document.querySelectorAll('.cdel').forEach(a=>a.onclick=async e=>{ e.preventDefault(); if(!confirm('删除这个课外班？已有记录不受影响。'))return; DB.classes.splice(+a.dataset.i,1); await saveRetry(); renderSet(); });
-  $('courselist').innerHTML=DB.courses.map((c,i)=>'<div class="kv"><span>'+c+'</span><a href="#" data-i="'+i+'" class="kdel" style="color:#ff3b30;text-decoration:none">删除</a></div>').join('')||'<p class="msg">还没有课程类型</p>';
-  document.querySelectorAll('.kdel').forEach(a=>a.onclick=async e=>{ e.preventDefault(); if(!confirm('删除这个课程类型？已有记录不受影响。'))return; DB.courses.splice(+a.dataset.i,1); await saveRetry(); renderSet(); });
+  $('clslist').innerHTML=DB.classes.map((c,i)=>'<div class="kv"><span>'+c.name+'<a href="#" class="del" data-i="'+i+'">删除</a></span><span>¥<input type="number" data-i="'+i+'" class="ratein" value="'+c.rate+'" min="0" step="0.01">/节</span></div>').join('')||'<p class="msg">还没有课外班</p>';
+  document.querySelectorAll('.cdel, .del').forEach(a=>a.onclick=async e=>{ e.preventDefault(); if(!confirm('删除这个课外班？已有记录不受影响。'))return; DB.classes.splice(+a.dataset.i,1); await saveRetry(); renderSet(); });
+  document.querySelectorAll('.ratein').forEach(inp=>inp.addEventListener('change',async()=>{ DB.classes[+inp.dataset.i].rate=parseFloat(inp.value)||0; await saveRetry(); }));
   $('reccount').textContent=DB?DB.records.length:0;
 }
-$('addcls').onclick=async()=>{ const n=$('newcls').value.trim(); if(!n) return; DB.classes.push({name:n,rate:parseFloat($('newrate').value)||0}); await saveRetry(); $('newcls').value=''; $('newrate').value=''; renderSet(); fillFormOptions(); };
-$('addcourse').onclick=async()=>{ const n=$('newcourse').value.trim(); if(!n) return; DB.courses.push(n); await saveRetry(); $('newcourse').value=''; renderSet(); fillFormOptions(); };
-$('reload').onclick=async()=>{ try{ await load(); renderSet(); alert('已同步到最新'); }catch(e){ alert('同步失败：'+e.message); } };
+$('addcls').onclick=async()=>{ const n=$('newcls').value.trim(); if(!n) return; DB.classes.push({name:n,rate:parseFloat($('newrate').value)||0}); await saveRetry(); $('newcls').value=''; $('newrate').value=''; renderSet(); };
+$('reload').onclick=async()=>{ try{ await load(); renderSet(); alert('已同步到最新'); }catch(e){ alert('同步失败，请检查网络'); } };
 $('forget').onclick=()=>{ if(confirm('忘记口令后，本机需要重新输入口令才能打开账本。继续？')){ localStorage.removeItem('keshi_key'); location.reload(); } };
 $('keybtn').onclick=async()=>{
   KEY=$('keyin').value.trim(); $('keyerr').textContent='';
